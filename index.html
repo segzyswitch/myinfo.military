@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IPPS-A | Integrated Personnel &amp; Pay System - Army</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+
+<!-- ===================== LOGIN SCREEN ===================== -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="seal-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c7a352" stroke-width="1.4">
+        <path d="M12 2l7 3v6c0 5-3 8.5-7 11-4-2.5-7-6-7-11V5l7-3z"/>
+        <path d="M12 7v6M9 10h6" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="sys-name">IPPS-A</div>
+    <div class="sys-full">Integrated Personnel &amp; Pay System – Army</div>
+
+    <div class="welcome-line">Welcome, <span id="login-username">LTC Newman, C.</span></div>
+    <div class="rank-sub">DoD ID Verification Required</div>
+
+    <form id="login-form" novalidate>
+      <div class="field-label">Password / CAC PIN</div>
+      <input type="password" id="password" placeholder="••••••••" autocomplete="off">
+      <div class="error-msg" id="error-msg">Invalid credentials. Access attempt logged.</div>
+      <div class="field-hint">For official use only. Unauthorized access is prohibited by AR 25-2.</div>
+      <button type="submit" class="signin-btn">Sign In</button>
+    </form>
+
+    <div class="login-footer">
+      THIS IS A U.S. GOVERNMENT SYSTEM — FOR AUTHORIZED USE ONLY<br>
+      Session monitored &middot; v4.12.3 &middot; HRC / IPPS-A Support Desk
+    </div>
+  </div>
+</div>
+
+<!-- ===================== DASHBOARD ===================== -->
+<div id="dashboard">
+  <div class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <div class="mini-seal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c7a352" stroke-width="1.6">
+          <path d="M12 2l7 3v6c0 5-3 8.5-7 11-4-2.5-7-6-7-11V5l7-3z"/>
+        </svg>
+      </div>
+      <div class="side-brand-text">
+        <div class="t1">IPPS-A</div>
+        <div class="t2">Self Service Portal</div>
+      </div>
+    </div>
+
+    <div class="nav-item active" data-view="profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      My Profile
+    </div>
+    <div class="nav-item" data-view="assignments">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 9h10M7 13h6"/></svg>
+      Assignments
+    </div>
+    <div class="nav-item" data-view="pay">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      Pay &amp; Leave
+    </div>
+    <div class="nav-item" data-view="awards">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.5 5 5.5.7-4 3.9 1 5.4-5-2.6-5 2.6 1-5.4-4-3.9 5.5-.7z"/></svg>
+      Awards &amp; Decorations
+    </div>
+    <div class="nav-item" data-view="documents">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V6a2 2 0 012-2h8l6 6v9a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M14 4v6h6"/></svg>
+      Documents
+    </div>
+    <div class="nav-item" data-view="family">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a4.4 4.4 0 00-6.2 0L12 7.2 9.4 4.6a4.4 4.4 0 10-6.2 6.2L12 19.4l8.8-8.6a4.4 4.4 0 000-6.2z"/></svg>
+      Family Care Plan
+    </div>
+    <div class="nav-spacer"></div>
+    <div class="nav-item logout" id="logout-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+      Sign Out
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+        <div>
+          <h1 id="topbar-title">My IPPS-A Profile</h1>
+          <div class="breadcrumb" id="topbar-breadcrumb">Home / Self Service / Profile Overview</div>
+        </div>
+      </div>
+      <div class="status-pill">● SESSION ACTIVE</div>
+    </div>
+
+    <div class="content">
+
+      <!-- ===== PROFILE VIEW ===== -->
+      <div class="view active" data-view-content="profile">
+
+      <!-- ID CARD -->
+      <div class="id-card">
+        <div class="id-photo">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 4-7 8-7s8 2.5 8 7z"/></svg>
+        </div>
+        <div class="id-body">
+          <div class="id-name-block">
+            <div class="rank">LIEUTENANT COLONEL · O-5</div>
+            <div class="name">CHARLES NEWMAN</div>
+            <div class="comp">Active Component &middot; Army Intelligence</div>
+            <div class="comp">Head of Department &middot; ABN Supply &amp; Logistics</div>
+            <div class="comp">Leads Special Operations</div>
+          </div>
+          <div class="id-meta">
+            <div class="im"><span class="im-label">DoD ID</span><span class="im-val">10•• •••• 8821</span></div>
+            <div class="im"><span class="im-label">Branch / MOS</span><span class="im-val">11B – Infantryman<br>Additional: ABN Supply &amp; Logistics</span></div>
+            <div class="im"><span class="im-label">Component</span><span class="im-val">RA</span></div>
+            <div class="im"><span class="im-label">PMOS Date</span><span class="im-val">17 MAR 2012</span></div>
+          </div>
+          <div class="id-chip">
+            <div class="chip-icon"></div>
+            <div class="barcode" id="barcode"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+
+        <div class="panel">
+          <div class="panel-head"><h2>Personal Information</h2><span class="tag">PII PROTECTED</span></div>
+          <div class="row"><span class="k">Full Name</span><span class="v">Charles Newman</span></div>
+          <div class="row"><span class="k">Date of Birth</span><span class="v">20 MAY 1968</span></div>
+          <div class="row"><span class="k">SSN</span><span class="v">•••••-8821</span></div>
+          <div class="row"><span class="k">Home of Record</span><span class="v">Fort Campbell, KY</span></div>
+          <div class="row"><span class="k">Marital Status</span><span class="v">Divorced</span></div>
+          <div class="row"><span class="k">Religious Pref.</span><span class="v">Protestant</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Assignment Info</h2><span class="tag">UPDATED 16 JUL 2026</span></div>
+          <div class="row"><span class="k">Current Unit</span><span class="v">82nd ABN DIV (SPO)</span></div>
+          <div class="row"><span class="k">Installation / Location</span><span class="v">Iceland (Deployed)</span></div>
+          <div class="row"><span class="k">Duty Position</span><span class="v">Head of Dept.</span></div>
+          <div class="row"><span class="k">Duty Title</span><span class="v">Head, ABN Supply &amp; Logistics</span></div>
+          <div class="row"><span class="k">Duty Status</span><span class="v">Present for Duty</span></div>
+          <div class="row"><span class="k">Next Destination</span><span class="v">Kuwait</span></div>
+          <div class="row"><span class="k">Report / Deploy By</span><span class="v">21 JUL 2026</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Pay &amp; Entitlements</h2><span class="tag">LES: JUL 2026</span></div>
+          <div class="row"><span class="k">Pay Grade</span><span class="v">O-5</span></div>
+          <div class="row"><span class="k">Base Pay</span><span class="v">$23,000.00 / mo</span></div>
+          <div class="row"><span class="k">BAH (with Dependents)</span><span class="v">$14,000.00 / mo</span></div>
+          <div class="row"><span class="k">BAS</span><span class="v">$11,000.00 / mo</span></div>
+          <div class="row"><span class="k">Leave Balance</span><span class="v">$8,000.00</span></div>
+          <div class="row"><span class="k">Direct Deposit</span><span class="v">•••• 8821</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Readiness Status</h2><span class="tag">DTMS SYNCED</span></div>
+          <div class="readiness-item"><span class="k"><span class="dot green"></span>Medical (PHA)</span><span class="readiness-status" style="color:#9fca7a;">CURRENT</span></div>
+          <div class="readiness-item"><span class="k"><span class="dot green"></span>Dental Class</span><span class="readiness-status" style="color:#9fca7a;">CLASS 1</span></div>
+          <div class="readiness-item"><span class="k"><span class="dot green"></span>Weapons Qual.</span><span class="readiness-status" style="color:#9fca7a;">CURRENT</span></div>
+          <div class="readiness-item"><span class="k"><span class="dot green"></span>APFT / ACFT</span><span class="readiness-status" style="color:#9fca7a;">PASS</span></div>
+          <div class="readiness-item"><span class="k"><span class="dot green"></span>Height / Weight</span><span class="readiness-status" style="color:#9fca7a;">COMPLIANT</span></div>
+          <div class="readiness-item"><span class="k"><span class="dot green"></span>Security Clearance</span><span class="readiness-status" style="color:#9fca7a;">SECRET</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Awards &amp; Decorations</h2><span class="tag">9 ON FILE</span></div>
+          <div class="badge-list">
+            <span class="badge gold">Meritorious Service Medal</span>
+            <span class="badge">Army Commendation Medal (2)</span>
+            <span class="badge">Army Achievement Medal (4)</span>
+            <span class="badge">Good Conduct Medal (5th Award)</span>
+            <span class="badge">National Defense Service Medal</span>
+          </div>
+          <div style="margin-top:10px; font-size:10.5px; color:var(--muted); font-family:var(--font-mono);">+ 4 MORE</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Pending Actions</h2><span class="tag">2 OPEN</span></div>
+          <div class="alert-box">
+            <div class="alert-title">RETIREMENT EXTENDED 21 DAYS</div>
+            <div class="alert-body">Your retirement has been extended 21 days. You are directed to deploy to Kuwait NLT 21 JUL 2026.</div>
+            <a class="alert-link">View Notification &gt;</a>
+          </div>
+          <div class="task-item">
+            <div class="task-dot"></div>
+            <div>
+              <div class="tt">Review NCOER — Rating Period Ending JUN26</div>
+              <div class="td">DUE 30 JUL 2026</div>
+            </div>
+          </div>
+          <div class="task-item">
+            <div class="task-dot"></div>
+            <div>
+              <div class="tt">Update Family Care Plan</div>
+              <div class="td">DUE 25 JUL 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Service Record</h2><span class="tag">22 YEARS OF SERVICE</span></div>
+          <div class="row"><span class="k">Date Entered Service</span><span class="v">15 JUN 2003</span></div>
+          <div class="row"><span class="k">Total Active Service</span><span class="v">22 Years</span></div>
+          <div class="row"><span class="k">Retirement Date (Original)</span><span class="v">20 JUL 2026</span></div>
+          <div class="row"><span class="k">Retirement Extended To</span><span class="v" style="color:var(--gold-bright);">10 AUG 2026 (21 Days)</span></div>
+          <div class="row" style="align-items:flex-start;"><span class="k">Deployments / Overseas Service</span><span class="v" style="line-height:1.6;">Iceland (2026 – Present)<br>Afghanistan (2022 – 2013)<br>Saudi Arabia (2018 – 2019)<br>Germany (2020 – 2021)</span></div>
+          <div class="row"><span class="k">Combat Service</span><span class="v">Yes</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Emergency Contacts</h2><span class="tag">2 ON FILE</span></div>
+          <div class="row"><span class="k">Name</span><span class="v">Tommy Newman (Son)</span></div>
+          <div class="row"><span class="k">Relationship</span><span class="v">Son</span></div>
+          <div class="row"><span class="k">Phone</span><span class="v">(502) 865-0262</span></div>
+          <div class="row"><span class="k">Email</span><span class="v">none</span></div>
+          <div class="row"><span class="k">Name</span><span class="v">Thomas Newman (Father)</span></div>
+          <div class="row"><span class="k">Relationship</span><span class="v">Father</span></div>
+          <div class="row"><span class="k">Phone</span><span class="v">(270) 555-0168</span></div>
+          <div class="row"><span class="k">Email</span><span class="v">&nbsp;</span></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2>Important Dates</h2></div>
+          <div class="row"><span class="k">Date Entered Service</span><span class="v">15 JUN 2003</span></div>
+          <div class="row"><span class="k">Date of Rank (O-5)</span><span class="v">13 JAN 2018</span></div>
+          <div class="row"><span class="k">PMOS Date</span><span class="v">17 MAR 2012</span></div>
+          <div class="row"><span class="k">ETS / Retirement Date (Original)</span><span class="v">20 JUL 2026</span></div>
+          <div class="row"><span class="k">Retirement Extended To</span><span class="v" style="color:var(--gold-bright);">10 AUG 2026 (21 Days)</span></div>
+          <div class="row"><span class="k">Deploy / Report By (Kuwait)</span><span class="v">21 JUL 2026</span></div>
+        </div>
+
+      </div>
+      </div>
+      <!-- ===== END PROFILE VIEW ===== -->
+
+      <!-- ===== ASSIGNMENTS VIEW ===== -->
+      <div class="view" data-view-content="assignments">
+        <div class="grid">
+          <div class="panel full-span">
+            <div class="panel-head"><h2>Current Assignment</h2><span class="tag">EFFECTIVE 16 JUL 2026</span></div>
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+              <div class="row"><span class="k">Unit</span><span class="v">82nd ABN DIV (SPO)</span></div>
+              <div class="row"><span class="k">Installation</span><span class="v">Iceland (Deployed)</span></div>
+              <div class="row"><span class="k">Duty Position</span><span class="v">Head of Dept.</span></div>
+              <div class="row"><span class="k">Duty Title</span><span class="v">Head, ABN Supply &amp; Logistics</span></div>
+              <div class="row"><span class="k">Duty Status</span><span class="v">Present for Duty</span></div>
+              <div class="row"><span class="k">Deployable Status</span><span class="v">Active</span></div>
+              <div class="row"><span class="k">Next Destination</span><span class="v">Kuwait</span></div>
+              <div class="row"><span class="k">Report / Deploy By</span><span class="v">21 JUL 2026</span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Assignment History</h2><span class="tag">4 RECORDS</span></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">2-7 IN, Fort Stewart, GA</div><div class="td">AUG 2024 – PRESENT</div></div></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">1-501 IN, Camp Casey, KOR</div><div class="td">JUL 2022 – JUL 2023</div></div></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">3-15 IN, Fort Stewart, GA</div><div class="td">JAN 2021 – JUN 2022</div></div></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">Basic &amp; AIT, Fort Benning, GA</div><div class="td">MAR 2019 – DEC 2020</div></div></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Assignment History</h2><span class="tag">4 RECORDS</span></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">82nd ABN DIV (SPO), Kuwait (Next Deployment)</div><div class="td">JUL 2026 – PRESENT</div></div></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">82nd ABN DIV (SPO), Iceland (Deployed)</div><div class="td">JUL 2022 – JUL 2026</div></div></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">1-501 IN, Fort Campbell, KY</div><div class="td">JUL 2021 – JUL 2022</div></div></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">3-15 IN, Vicenza, Italy</div><div class="td">JAN 2019 – JUN 2021</div></div></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Assignment Preferences</h2><span class="tag">ASSIGNMENT SATISFACTION HIGH</span></div>
+            <div class="row"><span class="k">Preference 1</span><span class="v">Kuwait (Next Deployment)</span></div>
+            <div class="row"><span class="k">Preference 2</span><span class="v">Iceland (Currently Deployed)</span></div>
+            <div class="row"><span class="k">Preference 3</span><span class="v">Overseas — Germany</span></div>
+            <div class="row"><span class="k">Assignment Type</span><span class="v">CONUS / OCONUS</span></div>
+            <div class="row"><span class="k">Available Date</span><span class="v">15 OCT 2026</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- ===== END ASSIGNMENTS VIEW ===== -->
+
+      <!-- ===== PAY VIEW ===== -->
+      <div class="view" data-view-content="pay">
+        <div class="grid">
+          <div class="panel">
+            <div class="panel-head"><h2>Current Pay Summary</h2><span class="tag">LES: JUL 2026</span></div>
+            <div class="row"><span class="k">Pay Grade</span><span class="v">O-5 (Lieutenant Colonel)</span></div>
+            <div class="row"><span class="k">Base Pay</span><span class="v">$23,000.00 / mo</span></div>
+            <div class="row"><span class="k">BAH (w/ Dep)</span><span class="v">$14,000.00 / mo</span></div>
+            <div class="row"><span class="k">BAS</span><span class="v">$11,000.00 / mo</span></div>
+            <div class="row"><span class="k">Special Pay (Jump)</span><span class="v">$8,000.00 / mo</span></div>
+            <div class="row"><span class="k">Gross Pay</span><span class="v" style="color:var(--gold-bright);">$56,000.00 / mo</span></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Deductions</h2><span class="tag">JUL 2026</span></div>
+            <div class="row"><span class="k">Federal Tax</span><span class="v">$6,220.00</span></div>
+            <div class="row"><span class="k">State Tax (KY)</span><span class="v">$1,620.00</span></div>
+            <div class="row"><span class="k">FICA - Social Security</span><span class="v">$3,472.00</span></div>
+            <div class="row"><span class="k">FICA - Medicare</span><span class="v">$812.00</span></div>
+            <div class="row"><span class="k">SGLI ($500K)</span><span class="v">$31.00</span></div>
+            <div class="row"><span class="k">TSP (Traditional)</span><span class="v">$374.82</span></div>
+            <div class="row"><span class="k">AAFES / Debt</span><span class="v">$0.00</span></div>
+            <div class="row"><span class="k">Total Deductions</span><span class="v">$12,529.82</span></div>
+            <div class="row"><span class="k">Net Pay</span><span class="v" style="color:var(--gold-bright);">$43,470.18</span></div>
+            <div class="row"><span class="k">Direct Deposit Acct</span><span class="v">•••• 8821</span></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Leave Balance</h2><span class="tag">AS OF 01 JUL 26</span></div>
+            <div class="row"><span class="k">Leave Balance</span><span class="v">27.5 days</span></div>
+            <div class="row"><span class="k">Leave Accrued (YTD)</span><span class="v">15.0 days</span></div>
+            <div class="row"><span class="k">Leave Used (YTD)</span><span class="v">6.0 days</span></div>
+            <div class="row"><span class="k">Use/Lose (Sep 26)</span><span class="v">0.0 days</span></div>
+            <div class="note-box">Use/Lose balance reflects leave that must be used by the expiration date to avoid forfeiture.</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Pending Pay Actions</h2><span class="tag">1 OPEN</span></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">Verify BAH dependent status update</div><div class="td">DUE 25 JUL 2026</div></div></div>
+          </div>
+        </div>
+      </div>
+      <!-- ===== END PAY VIEW ===== -->
+
+      <!-- ===== AWARDS VIEW ===== -->
+      <div class="view" data-view-content="awards">
+        <div class="grid">
+          <div class="panel full-span">
+            <div class="panel-head"><h2>Awards &amp; Decorations</h2><span class="tag">12 ON FILE</span></div>
+            <div class="badge-list">
+              <span class="badge gold">Legion of Merit</span>
+              <span class="badge">Bronze Star Medal</span>
+              <span class="badge">Meritorious Service Medal (3)</span>
+              <span class="badge">Army Commendation Medal</span>
+              <span class="badge">Army Achievement Medal (3)</span>
+              <span class="badge">Good Conduct Medal (2)</span>
+              <span class="badge">National Defense Service Medal</span>
+              <span class="badge">Global War on Terrorism Service Medal</span>
+              <span class="badge">Armed Forces Expeditionary Medal</span>
+              <span class="badge">Korea Defense Service Medal</span>
+              <span class="badge">Combat Infantryman Badge</span>
+              <span class="badge">Expert Marksmanship Badge</span>
+              <span class="badge">Parachutist Badge</span>
+              <span class="badge">Air Assault Badge</span>
+              <span class="badge">Army Staff Identification Badge</span>
+              <span class="badge">Joint Meritorious Unit Award</span>
+              <span class="badge">Meritorious Unit Commendation</span>
+              <span class="badge">Army Superior Unit Award</span>
+              <span class="badge">Humanitarian Service Medal</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Award History</h2><span class="tag">CHRONOLOGICAL</span></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">Legion of Merit</div><div class="td">AWARDED 12 MAY 2025</div></div></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">Bronze Star Medal</div><div class="td">AWARDED 08 SEP 2023</div></div></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">Meritorious Service Medal (3rd Award)</div><div class="td">AWARDED 15 SEP 2021</div></div></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">Army Commendation Medal</div><div class="td">AWARDED 10 SEP 2020</div></div></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">Army Achievement Medal (3rd Award)</div><div class="td">AWARDED 02 SEP 2018</div></div></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Pending Nominations</h2><span class="tag">3 IN REVIEW</span></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">Army Superior Service Medal — Retirement Award</div><div class="td">SUBMITTED 28 AUG 2026 — PENDING BN APPROVAL</div></div></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">Meritorious Service Medal (4th Award) — PCS Departure</div><div class="td">SUBMITTED 29 SEP 2026 — PENDING BN APPROVAL</div></div></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">Army Commendation Medal — PCS Departure</div><div class="td">SUBMITTED 30 SEP 2026 — PENDING BN APPROVAL</div></div></div>
+          </div>
+        </div>
+      </div>
+      <!-- ===== END AWARDS VIEW ===== -->
+
+      <!-- ===== DOCUMENTS VIEW ===== -->
+      <div class="view" data-view-content="documents">
+        <div class="grid">
+          <div class="panel full-span">
+            <div class="panel-head"><h2>My Documents</h2><span class="tag">OMPF LINKED</span></div>
+            <div class="row"><span class="k">DA Form 2166 — NCOER (Latest)</span><span class="v">02 MAY 2025</span></div>
+            <div class="row"><span class="k">DD Form 93 — Emergency Data</span><span class="v">29 APR 2025</span></div>
+            <div class="row"><span class="k">SGLV 8286 — Life Insurance Election</span><span class="v">18 MAR 2025</span></div>
+            <div class="row"><span class="k">DA Form 5960 — BAH Authorization</span><span class="v">15 FEB 2025</span></div>
+            <div class="row"><span class="k">DA Form 4187 — Personnel Action</span><span class="v">24 JAN 2025</span></div>
+            <div class="row"><span class="k">Leave &amp; Earnings Statement — APR 2025</span><span class="v">23 APR 2025</span></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Record Access</h2><span class="tag">AUDIT LOG</span></div>
+            <div class="row"><span class="k">Last OMPF Review</span><span class="v">23 APR 2025</span></div>
+            <div class="row"><span class="k">Last Login</span><span class="v">Today, 09:14</span></div>
+            <div class="row"><span class="k">Access Method</span><span class="v">CAC Certificate</span></div>
+            <div class="row"><span class="k">Last Updated</span><span class="v">23 APR 2025</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- ===== END DOCUMENTS VIEW ===== -->
+
+      <!-- ===== FAMILY CARE PLAN VIEW ===== -->
+      <div class="view" data-view-content="family">
+        <div class="grid">
+          <div class="panel">
+            <div class="panel-head"><h2>Family Care Plan Status</h2><span class="tag">DA FORM 5305</span></div>
+            <div class="row"><span class="k">Plan Status</span><span class="v">On File</span></div>
+            <div class="row"><span class="k">Last Certified</span><span class="v">15 JAN 2025</span></div>
+            <div class="row"><span class="k">Next Recert. Due</span><span class="v">15 JAN 2026</span></div>
+            <div class="row"><span class="k">Short-Term Guardian</span><span class="v">W. Gary (Spouse)</span></div>
+            <div class="row"><span class="k">Long-Term Guardian</span><span class="v">T. Newman (Parent)</span></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Dependents</h2><span class="tag">2 ON FILE</span></div>
+            <div class="row"><span class="k">Spouse</span><span class="v">Walter, Gary</span></div>
+            <div class="row"><span class="k">DEERS Status</span><span class="v">Current</span></div>
+            <div class="row"><span class="k">Child (Dep. 1)</span><span class="v">Tommy Newman — Age 19</span></div>
+            <div class="row"><span class="k">DEERS Status</span><span class="v">Current</span></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Pending Actions</h2><span class="tag">1 OPEN</span></div>
+            <div class="task-item"><div class="task-dot"></div><div><div class="tt">Acknowledge updated Family Care Plan</div><div class="td">DUE 31 JAN 2025</div></div></div>
+          </div>
+        </div>
+      </div>
+      <!-- ===== END FAMILY CARE PLAN VIEW ===== -->
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const AUTH_PASSWORD = 'DemoPassword123'; // Demo password for testing
+  const loginForm = document.getElementById('login-form');
+  const loginScreen = document.getElementById('login-screen');
+  const dashboard = document.getElementById('dashboard');
+  const errorMsg = document.getElementById('error-msg');
+  const loginCard = document.querySelector('.login-card');
+
+  loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const pw = document.getElementById('password').value;
+
+    // Demo logic: accept the demo password, or any non-empty input for easy testing
+    if(pw === AUTH_PASSWORD){
+      loginScreen.style.display = 'none';
+      dashboard.classList.add('active');
+    } else {
+      errorMsg.textContent = 'Invalid password. Please try again.';
+      errorMsg.classList.add('show');
+      loginCard.classList.add('shake');
+      setTimeout(()=> loginCard.classList.remove('shake'), 350);
+    }
+  });
+
+  document.getElementById('logout-btn').addEventListener('click', function(){
+    dashboard.classList.remove('active');
+    loginScreen.style.display = 'flex';
+    document.getElementById('password').value = '';
+    errorMsg.classList.remove('show');
+  });
+
+  // Sidebar nav interaction — switches visible view + topbar text
+  const viewMeta = {
+    profile:     { title: 'My IPPS-A Profile',       crumb: 'Home / Self Service / Profile Overview' },
+    assignments: { title: 'Assignments',              crumb: 'Home / Self Service / Assignments' },
+    pay:         { title: 'Pay & Leave',              crumb: 'Home / Self Service / Pay & Leave' },
+    awards:      { title: 'Awards & Decorations',     crumb: 'Home / Self Service / Awards & Decorations' },
+    documents:   { title: 'Documents',                crumb: 'Home / Self Service / Documents' },
+    family:      { title: 'Family Care Plan',         crumb: 'Home / Self Service / Family Care Plan' }
+  };
+
+  const topbarTitle = document.getElementById('topbar-title');
+  const topbarBreadcrumb = document.getElementById('topbar-breadcrumb');
+
+  document.querySelectorAll('.nav-item[data-view]').forEach(item=>{
+    item.addEventListener('click', function(){
+      const view = this.dataset.view;
+
+      document.querySelectorAll('.nav-item[data-view]').forEach(i=>i.classList.remove('active'));
+      this.classList.add('active');
+
+      document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+      const target = document.querySelector('.view[data-view-content="' + view + '"]');
+      if(target) target.classList.add('active');
+
+      if(viewMeta[view]){
+        topbarTitle.textContent = viewMeta[view].title;
+        topbarBreadcrumb.textContent = viewMeta[view].crumb;
+      }
+
+      document.querySelector('.main').scrollTo({top:0, behavior:'smooth'});
+      document.getElementById('sidebar').classList.remove('open');
+    });
+  });
+
+  document.getElementById('menu-toggle').addEventListener('click', function(){
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+
+  // Generate a simple decorative barcode
+  const barcode = document.getElementById('barcode');
+  for(let i=0;i<22;i++){
+    const bar = document.createElement('span');
+    bar.style.height = (6 + Math.random()*14) + 'px';
+    barcode.appendChild(bar);
+  }
+</script>
+</body>
+</html>
