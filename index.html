@@ -11,13 +11,14 @@
 <!-- ===================== LOGIN SCREEN ===================== -->
 <div id="login-screen">
   <div class="login-card">
-    <div class="seal-wrap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#c7a352" stroke-width="1.4">
+    <!-- <div class="seal-wrap"> -->
+      <!-- <svg viewBox="0 0 24 24" fill="none" stroke="#c7a352" stroke-width="1.4">
         <path d="M12 2l7 3v6c0 5-3 8.5-7 11-4-2.5-7-6-7-11V5l7-3z"/>
         <path d="M12 7v6M9 10h6" stroke-width="1.2"/>
-      </svg>
-    </div>
-    <div class="sys-name">IPPS-A</div>
+      </svg> -->
+    <img src="assets/img/logo-light.png" width="80" alt="U.S. ARMY" class="seal-img" style="margin-bottom:10px;" />
+    <!-- </div> -->
+    <div class="sys-name"><h2>IPPS-A</h2></div>
     <div class="sys-full">Integrated Personnel &amp; Pay System – Army</div>
 
     <div class="welcome-line">Welcome, <span id="login-username">LTC Newman, C.</span></div>
@@ -34,6 +35,27 @@
     <div class="login-footer">
       THIS IS A U.S. GOVERNMENT SYSTEM — FOR AUTHORIZED USE ONLY<br>
       Session monitored &middot; v4.12.3 &middot; HRC / IPPS-A Support Desk
+    </div>
+  </div>
+
+  <!-- login base -->
+  <div class="login-base">
+    <div>
+      <svg xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="#c7a352">
+        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.32.56 3.57.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.19 2.45.56 3.57a1 1 0 0 1-.24 1.02l-2.2 2.2z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="login-base-sub">1-800-123-4567</div>
+      <div class="login-base-title">IPPS-A Support Desk</div>
+    </div>
+    <div style="margin-left:auto;text-align:right;">
+      <div class="login-base-sub">POWERED BY IPPS-A</div>
+      <div class="login-base-title">VER.2.0.0</div>
     </div>
   </div>
 </div>
@@ -104,7 +126,8 @@
       <!-- ID CARD -->
       <div class="id-card">
         <div class="id-photo">
-          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 4-7 8-7s8 2.5 8 7z"/></svg>
+          <img src="assets/img/user.jpeg" alt="USER" style="width:100%;transform:scale(1.35);" />
+          <!-- <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 4-7 8-7s8 2.5 8 7z"/></svg> -->
         </div>
         <div class="id-body">
           <div class="id-name-block">
@@ -434,10 +457,12 @@
 </div>
 
 <script>
+  // Check if user is already logged in
   if (localStorage.getItem('military_logged_in') && localStorage.getItem('military_logged_in') !== '') {
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('dashboard').classList.add('active');
   }
+  
   const AUTH_PASSWORD = 'Tommy!19'; // Demo password for testing
   const loginForm = document.getElementById('login-form');
   const loginScreen = document.getElementById('login-screen');
@@ -454,6 +479,7 @@
       localStorage.setItem('military_logged_in', Date.now());
       loginScreen.style.display = 'none';
       dashboard.classList.add('active');
+      window.location.href = window.location.href; // Refresh page to reset state
     } else {
       errorMsg.textContent = 'Invalid password. Please try again.';
       errorMsg.classList.add('show');
