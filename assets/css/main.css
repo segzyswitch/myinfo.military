@@ -2,7 +2,7 @@
   --od-green:#3f4a2b;
   --od-green-dark:#262e19;
   --bg-black:#15170f;
-  --panel:rgba(29, 33, 22, .8);
+  --panel:rgba(29, 33, 22, .75);
   --panel-light:#262b1c;
   --gold:#c7a352;
   --gold-bright:#e0bf6f;
@@ -307,6 +307,7 @@ body{
   overflow:hidden;
 }
 .id-photo svg{width:64px;height:64px;color:var(--muted);}
+.id-photo img {transform:scale(1.35);}
 .id-body{padding:20px 26px;flex:1;display:flex;flex-wrap:wrap;gap:26px;align-items:center;}
 .id-name-block .rank{
   font-family:var(--font-mono);
@@ -437,7 +438,8 @@ body{
   .content{padding:20px 16px 60px;}
   .topbar{padding:14px 16px;}
   .id-card{flex-direction:column;}
-  .id-photo{width:100%;border-right:none;border-bottom:1px solid var(--line);}
+  .id-photo{max-width:100%;border-right:none;border-bottom:1px solid var(--line);}
+  .id-photo img {transform:scale(1.1);}
   .id-body{padding:16px;}
   .menu-toggle{display:flex !important;}
 }
