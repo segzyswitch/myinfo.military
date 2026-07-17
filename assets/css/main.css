@@ -34,9 +34,15 @@ body{
   align-items:center;
   justify-content:center;
   position:relative;
-  background:
+  /* background:
     radial-gradient(ellipse at 50% -10%, rgba(199,163,82,0.08), transparent 60%),
-    var(--bg-black);
+    var(--bg-black); */
+  
+  background-image: url('../img/camo-bg.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
   padding:24px;
 }
 #login-screen::before{
@@ -222,9 +228,14 @@ body{
 .main{
   flex:1;
   overflow-y:auto;
-  background:
+  /* background:
     radial-gradient(ellipse at top right, rgba(199,163,82,0.05), transparent 50%),
-    var(--bg-black);
+    var(--bg-black); */
+  background-image: url('../img/camo-bg.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
 }
 .topbar{
   display:flex;justify-content:space-between;align-items:center;
